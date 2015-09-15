@@ -13,8 +13,7 @@ AnnouncementBlocksController、BbsBlocksController、FaqBlocksControllerなど�
 
 #### Permission
 
-ブロックの操作は、全体的にルーム管理者及び編集長までが、設定を許可する。
-Controllerに下記を設定する
+ブロックの操作は、全体的にルーム管理者及び編集長までが、設定を許可する。Controllerに下記を設定する
 
 	public $components = array(
 		'NetCommons.Permission' => array(
@@ -60,8 +59,7 @@ BbsBlockRolePermissionsControllerなどを参考にしてください。<br>
 
 #### Permission
 
-ブロックの権限設定は、ルーム管理者のみ設定を許可する。<br>
-Controllerに下記を設定する
+ブロックの権限設定は、ルーム管理者のみ設定を許可する。Controllerに下記を設定する
 
 	public $components = array(
 		'NetCommons.Permission' => array(
