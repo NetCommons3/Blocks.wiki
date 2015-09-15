@@ -14,7 +14,7 @@ Controllerに下記を設定する
 	public $components = array(
 		'NetCommons.Permission' => array(
 			'allow' => array(
-				'index,'add,edit,delete'' => 'block_editable',
+				'index,'add,edit,delete' => 'block_editable',
 			),
 		),
 	);
