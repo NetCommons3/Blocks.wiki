@@ -6,6 +6,11 @@
 
 ### <u>ブロック一覧表示、ブロックの設定(追加・編集・削除)</u>
 
+データの取得、View表示等については、<br>
+AnnouncementBlocksController、BbsBlocksController、FaqBlocksControllerなどを参考にしてください。<br>
+
+下記にコンポーネント、ビヘイビア、ヘルパーの設定について記述します。
+
 #### Permission
 
 ブロックの操作は、全体的にルーム管理者及び編集長までが、設定を許可する。
@@ -41,9 +46,47 @@ Controllerに下記を設定する
 		'Blocks.BlockForm',
 	);
 
-#### コントローラの設定等
-
-AnnouncementBlocksController、BbsBlocksController、FaqBlocksControllerなどを参考にしてください。
-
 
 ### <u>権限設定</u>
+
+データの取得、View表示等については、<br>
+（コメント機能無し）
+FaqBlockRolePermissionsControllerなどを参考にしてください。<br>
+
+（コメント機能有り）
+BbsBlockRolePermissionsControllerなどを参考にしてください。<br>
+
+下記にコンポーネント、ビヘイビア、ヘルパーの設定について記述します。
+
+#### Permission
+
+ブロックの権限設定は、ルーム管理者のみ設定を許可する。<br>
+Controllerに下記を設定する
+
+	public $components = array(
+		'NetCommons.Permission' => array(
+			'allow' => array(
+				'edit' => 'block_permission_editable',
+			),
+		),
+	);
+
+#### コンポーネント
+
+WorkflowComponentを必要とする。<br>
+※ただ、WorkflowComponentは、NetCommonsAppControllerで指定しているため、各プラグインでは設定不要。
+
+#### ビヘイビアの設定
+
+	public $actsAs = array(
+		'Blocks.BlockRolePermission',
+	);
+
+#### ヘルパーの設定
+
+	public $helpers = array(
+		'Blocks.BlockRolePermissionForm'
+	);
+
+
+
