@@ -41,7 +41,7 @@ Controllerに下記を設定する
 		'Blocks.BlockForm',
 	);
 
-#### ブロック一覧表示
+#### ブロック一覧表示の場合
 
 ##### コンポーネントの設定
 
@@ -73,12 +73,15 @@ Controllerに下記を設定する
 		$this->request->data['Frame'] = Current::read('Frame');
 	}
 
+##### ヘルパーの使用
 
-#### ヘルパーの設定
+###### BlockFormHelper::displayFrame()
 
-	public $helpers = array(
-		'Blocks.BlockForm',
-	);
+	<td>
+		<?php echo $this->BlockForm->displayFrame('Frame.block_id', $announcement['Block']['id']); ?>
+	</td>
+
+#### ブロック設定の場合
 
 
 
