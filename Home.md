@@ -50,10 +50,10 @@ Controllerに下記を設定する
 ### <u>権限設定</u>
 
 データの取得、View表示等については、<br>
-（コメント機能無し）
+（コメント機能無し）<br>
 FaqBlockRolePermissionsControllerなどを参考にしてください。<br>
 
-（コメント機能有り）
+（コメント機能有り）<br>
 BbsBlockRolePermissionsControllerなどを参考にしてください。<br>
 
 下記にコンポーネント、ビヘイビア、ヘルパーの設定について記述します。
