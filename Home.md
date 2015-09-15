@@ -2,6 +2,24 @@
 
 ### <u>タブ</u>
 
+#### コンポーネントの設定
+
+	public $components = array(
+		'Blocks.BlockTabs' => array(
+			'mainTabs' => array('block_index', 'frame_settings'),
+			'blockTabs' => array('block_settings', 'role_permissions'),
+		),
+	);
+
+#### Viewの設定
+
+上部のタブ（ブロック一覧、表示方法変更など）
+
+	<?php echo $this->Block->mainTabs(BlockTabsComponent::MAIN_TAB_BLOCK_INDEX); ?>
+
+下部のタブ（ブロック設定、権限設定）
+
+	<?php echo $this->Block->blockTabs(BlockTabsComponent::BLOCK_TAB_SETTING); ?>
 
 
 ### <u>ブロック一覧表示、ブロックの設定(追加・編集・削除)</u>
