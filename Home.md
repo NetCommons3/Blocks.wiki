@@ -43,24 +43,36 @@ Controllerに下記を設定する
 
 #### ブロック一覧表示
 
+##### コンポーネントの設定
+
+※Paginatorコンポーネントが必要。
+
+	public $components = array(
+		'Paginator',
+	);
+
 ##### Controllerでブロックデータ取得
 
 	public function index() {
 		$this->Paginator->settings = array(
-			'Faq' => array(
-				'order' => array('Block.id' => 'desc'),
-				'conditions' => $this->Faq->getBlockConditions(),
+			'Announcement' => array(
+				'order' => array('Announcement.id' => 'desc'),
+				'conditions' => $this->Announcement->getBlockConditions(array(
+					'Announcement.is_latest' => true,
+				)),
 			)
 		);
 
-		$faqs = $this->Paginator->paginate('Faq');
-		if (! $faqs) {
+		$announcements = $this->Paginator->paginate('Announcement');
+		if (! $announcements) {
 			$this->view = 'Blocks.Blocks/not_found';
 			return;
 		}
-		$this->set('faqs', $faqs);
+		$this->set('announcements', $announcements);
+
 		$this->request->data['Frame'] = Current::read('Frame');
 	}
+
 
 #### ヘルパーの設定
 
