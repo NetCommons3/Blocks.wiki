@@ -41,49 +41,9 @@ Controllerに下記を設定する
 		'Blocks.BlockForm',
 	);
 
-#### ブロック一覧表示の場合
+#### コントローラの設定等
 
-##### コンポーネントの設定
-
-※Paginatorコンポーネントが必要。
-
-	public $components = array(
-		'Paginator',
-	);
-
-##### Controllerでブロックデータ取得
-
-	public function index() {
-		$this->Paginator->settings = array(
-			'Announcement' => array(
-				'order' => array('Announcement.id' => 'desc'),
-				'conditions' => $this->Announcement->getBlockConditions(array(
-					'Announcement.is_latest' => true,
-				)),
-			)
-		);
-
-		$announcements = $this->Paginator->paginate('Announcement');
-		if (! $announcements) {
-			$this->view = 'Blocks.Blocks/not_found';
-			return;
-		}
-		$this->set('announcements', $announcements);
-
-		$this->request->data['Frame'] = Current::read('Frame');
-	}
-
-##### ヘルパーの使用
-
-###### BlockFormHelper::displayFrame()
-
-	<td>
-		<?php echo $this->BlockForm->displayFrame('Frame.block_id', $announcement['Block']['id']); ?>
-	</td>
-
-#### ブロック設定の場合
-
+AnnouncementBlocksController、BbsBlocksController、FaqBlocksControllerなどを参考にしてください。
 
 
 ### <u>権限設定</u>
-
