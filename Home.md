@@ -2,9 +2,9 @@
 
 ### <u>タブ</u>
 
-#### コンポーネントの設定
+#### ヘルパーの設定
 
-	public $components = array(
+	public $helpers= array(
 		'Blocks.BlockTabs' => array(
 			'mainTabs' => array('block_index', 'frame_settings'),
 			'blockTabs' => array('block_settings', 'role_permissions'),
